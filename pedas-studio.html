@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedas Studio: print and digital design</title>
+<meta name="claude:search" content="Website for Pedas Studio, an independent print and digital design studio. Visitors browse single-item design prices, pick quantities to see an estimate, compare monthly plans and send the request on WhatsApp. Red and white layout.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1a1212;--mute:#6d5c5d;--line:#f0d4d5;--red:#c8161d;--deep:#8c0e14;--accent:#c8161d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1112;--fg:#fbeeee;--mute:#c6a9ab;--line:#47292b;--accent:#ff7b80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1112;--fg:#fbeeee;--mute:#c6a9ab;--line:#47292b;--accent:#ff7b80;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Poppins,Arial,sans-serif}
+.w{max-width:60rem;margin:auto;padding:0 1.25rem}
+header{background:var(--red);color:#fff;padding:1.5rem 0 4rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-weight:600}
+nav a{color:#fff;margin-left:1rem}
+h1{font-size:clamp(2.8rem,11vw,6.5rem);line-height:.98;font-weight:800;margin:3rem 0 .5rem}
+header p{max-width:34rem;margin-bottom:1.5rem}
+.btn{display:inline-block;background:#fff;color:var(--deep);padding:.8rem 1.4rem;font:600 1rem Poppins,Arial,sans-serif;text-decoration:none;border:0;border-radius:4px}
+section{padding-top:3.5rem}
+h2{font-size:1.8rem;line-height:1.2;margin-bottom:.75rem}
+h3{color:var(--accent);margin:2rem 0 .25rem}
+.row{display:grid;grid-template-columns:1fr auto 4rem;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--mute)}
+.row b{font-size:1.2rem}
+input{width:4rem;padding:.4rem;background:var(--bg);color:var(--fg);border:1px solid var(--mute);border-radius:4px;font:inherit}
+#bar{position:sticky;bottom:0;background:var(--deep);color:#fff;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.plans div{border-top:4px solid var(--red);padding:1rem 0}
+.plans b{font-size:2rem;display:block}
+footer{background:var(--deep);color:#fff;margin-top:4rem;padding:3rem 0}
+footer a{color:#fff}
+</style></head><body>
+<header><div class="w">
+<nav><span>Pedas Studio 🌶️</span><span><a href="#prices">Prices</a><a href="#plans">Plans</a><a href="#contact">Contact</a></span></nav>
+<h1>Half the price<br>of a junior.</h1>
+<p>Print, digital and brand design for your business, backed by 20 years of experience. Serving Jenjarom, Banting, Telok Panglima Garang, Tanjung Sepat and Morib.</p>
+<a class="btn" href="#prices">See single-item prices</a>
+</div></header>
+<main class="w">
+<section id="prices"><h2>Order one design at a time</h2>
+<p>Enter a quantity to build your estimate. “Junior rate” is our estimate of what a junior designer typically charges in Malaysia. Prices are starting prices for design only, with 2 revision rounds. Printing, domain and hosting are extra.</p>
+<div id="list"></div>
+<div id="bar"><span id="total" aria-live="polite">Estimate: RM0</span><a class="btn" id="send" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+</section>
+<section id="plans"><h2>Monthly design plans</h2>
+<div class="plans">
+<div><h3>Starter Support</h3><b>RM850</b>a month, up to 8 items. Social posts, label and price-list updates, flyers and buntings. 2–3 working days.</div>
+<div><h3>Half-Junior Core (most popular)</h3><b>RM1,350</b>a month, up to 16 items, about 25–30 hours. Packaging adaptations, banners, price lists, social visuals and short reels. 1–2 working days.</div>
+<div><h3>Growth / Multi-SKU</h3><b>RM2,100</b>a month, up to 28 items, about 45–50 hours. Dieline prep, catalogues, campaigns and web banners. 24–48 hour priority.</div>
+</div></section>
+</main>
+<footer id="contact"><div class="w"><h2>Let’s make it look as good as it is.</h2>
+<p>Free ideas and a clear quote. Zero obligation.</p>
+<p><a href="https://wa.me/601123608193" target="_blank" rel="noopener">WhatsApp +6011-2360 8193</a><br>
+<a href="mailto:yussaimee@gmail.com">yussaimee@gmail.com</a><br>
+<a href="https://yussaimee-source.github.io/My-2026-Portfolio" target="_blank" rel="noopener">View the portfolio</a></p></div></footer>
+<script>
+// [name, note, junior rate, our price]
+const data={
+"Print":[["Flyer or poster","A4/A5, one side",150,75],["Flyer","Two sides",240,120],["Banner or bunting","One size",150,75],["Signboard artwork","One side",200,100],["Name card","Two sides",100,50],["Menu or price list","Per A4 page",120,60],["Catalogue or company profile","Per page, minimum 8 pages",100,50]],
+"Packaging and brand":[["Product label","One new design",200,100],["Label variation","Extra flavour or size",60,30],["Pouch or box packaging","One SKU, supplied dieline",800,400],["Simple logo","2 concepts",500,250]],
+"Digital":[["Social media visual","One static post",100,50],["Web banner","One size",100,50],["Short promo clip","Up to 15 seconds, your footage",200,100],["Landing page","One page",1500,750],["Company website","Up to 5 pages",2800,1400]]};
+const rm=n=>"RM"+n.toLocaleString("en-MY"),items=[];
+for(const[g,rows]of Object.entries(data)){
+list.insertAdjacentHTML("beforeend",`<h3>${g}</h3>`);
+for(const[n,note,j,p]of rows){
+list.insertAdjacentHTML("beforeend",`<label class="row"><span>${n}<small>${note}. Junior rate about ${rm(j)}</small></span><b>${rm(p)}</b><input type="number" min="0" max="999" inputmode="numeric" placeholder="0" aria-label="Quantity: ${n}, ${note}"></label>`);
+items.push([n+" ("+note+")",p,list.lastElementChild.querySelector("input")]);
+}}
+function update(){
+let t=0,lines=[];
+for(const[n,p,i]of items){const q=Math.max(0,Math.floor(+i.value||0));if(q){t+=q*p;lines.push(q+" x "+n)}}
+total.textContent="Estimate: from "+rm(t);
+const msg=lines.length?"Hi Pedas Studio, I would like a quote for:\n"+lines.join("\n")+"\nEstimate: "+rm(t):"Hi Pedas Studio, I would like a design quote.";
+send.href="https://wa.me/601123608193?text="+encodeURIComponent(msg);
+}
+list.addEventListener("input",update);update();
+</script></body></html>
